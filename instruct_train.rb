@@ -14,15 +14,16 @@ require_relative "train_helpers"
 require_relative "gpt_2_weights"
 require_relative "instruction_dataset"
 require_relative "instruct_helpers"
+require_relative "lion"
 
 num_workers = 0
 
-batch_size = 8
+batch_size = 1
 
 if Torch::CUDA.available?
   device = Torch.device("cuda")
 else
-  device = Torch.device("cpu")
+  device = Torch.device("mps")
 end
 
 tokenizer = Tokenizers.from_pretrained("gpt2")
@@ -80,10 +81,10 @@ start_time = Time.now
 
 Torch.manual_seed(123)
 
-optimizer = Torch::Optim::AdamW.new(
+optimizer = Lion.new(
   model.parameters,
-  lr: 0.00005,
-  weight_decay: 0.1
+  lr: 0.0001,
+  weight_decay: 0.3
 )
 
 num_epochs = 2
