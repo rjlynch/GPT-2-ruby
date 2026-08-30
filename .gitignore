@@ -1,4 +1,5 @@
 libtorch
 /weights/*
-
 !/weights/.keep
+/data/*
+!/data/.keep

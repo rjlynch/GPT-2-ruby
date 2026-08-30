@@ -17,9 +17,9 @@ module GPT2Weights
       .gsub(".norm2.", ".norm_2.")
   end
 
-  def weights
+  def weights(model)
     Safetensors::Torch
-      .load_file("weights/gpt2-small-124M.safetensors")
+      .load_file("weights/#{model}")
       .to_h { |key, tensor| [ruby_key(key), tensor] }
   end
 end
