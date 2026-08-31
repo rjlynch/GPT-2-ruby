@@ -1,4 +1,11 @@
 libtorch
 /weights/*
-
 !/weights/.keep
+/data/*
+!/data/.keep
+.secrets
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example

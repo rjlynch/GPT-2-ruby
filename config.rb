@@ -28,3 +28,13 @@ GPT_2_SMALL_124M_CONFIG = Config.new(
   drop_rate: 0,
   qkv_bias: true
 )
+
+GPT_2_MEDIUM_355M = Config.new(
+  emb_dim: 1024,
+  n_layers: 24,
+  n_heads: 16,
+  vocab_size: 50257,
+  context_length: 1024,
+  drop_rate: 0,
+  qkv_bias: true
+)
