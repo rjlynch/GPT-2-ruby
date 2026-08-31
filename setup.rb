@@ -1,5 +1,9 @@
 require 'httparty'
 require 'debug'
+require 'fileutils'
+
+weights_dir = ENV.fetch("WEIGHTS_DIR", "weights")
+data_dir = ENV.fetch("DATA_DIR", "data")
 
 required = [
   # [
@@ -7,11 +11,11 @@ required = [
   #   "https://huggingface.co/rasbt/gpt2-from-scratch-pytorch/resolve/main/gpt2-small-124M.safetensors"
   # ],
   [
-    "weights/gpt2-medium-355M.safetensors",
+    File.join(weights_dir, "gpt2-medium-355M.safetensors"),
     "https://huggingface.co/rasbt/gpt2-from-scratch-pytorch/resolve/main/gpt2-medium-355M.safetensors"
   ],
   [
-    "data/instructions-data.json",
+    File.join(data_dir, "instructions-data.json"),
     "https://raw.githubusercontent.com/rasbt/LLMs-from-scratch/main/ch07/01_main-chapter-code/instruction-data.json"
   ]
 ]
@@ -19,6 +23,7 @@ required = [
 
 required.each do |path, source|
   unless File.exist?(path)
+    FileUtils.mkdir_p(File.dirname(path))
     response = HTTParty.get(source)
 
     if response.success?

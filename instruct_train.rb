@@ -14,23 +14,25 @@ require_relative "train_helpers"
 require_relative "gpt_2_weights"
 require_relative "instruction_dataset"
 require_relative "instruct_helpers"
-require_relative "lion"
 
 num_workers = 0
 
-batch_size = 1
+batch_size = 8
 
 if Torch::CUDA.available?
   device = Torch.device("cuda")
 else
-  device = Torch.device("mps")
+  device = Torch.device("cpu")
 end
 
 tokenizer = Tokenizers.from_pretrained("gpt2")
 
 Torch.manual_seed(123)
 
-data = JSON.parse(File.read("data/instructions-data.json"))
+data_dir = ENV.fetch("DATA_DIR", "data")
+weights_dir = ENV.fetch("WEIGHTS_DIR", "weights")
+
+data = JSON.parse(File.read(File.join(data_dir, "instructions-data.json")))
 
 train_portion = data.size.to_i * 0.85
 test_portion = data.size.to_i * 0.1
@@ -81,10 +83,10 @@ start_time = Time.now
 
 Torch.manual_seed(123)
 
-optimizer = Lion.new(
+optimizer = Torch::Optim::AdamW.new(
   model.parameters,
-  lr: 0.0001,
-  weight_decay: 0.3
+  lr: 0.00005,
+  weight_decay: 0.1
 )
 
 num_epochs = 2
@@ -102,7 +104,7 @@ train_losses, val_losses, tokens_seen = TrainHelpers.train_model_simple(
   tokenizer: tokenizer
 )
 
-Torch.save(model.state_dict, "instruct-tuned.pth")
+Torch.save(model.state_dict, File.join(weights_dir, "instruct-tuned.pth"))
 
 end_time = Time.now
 

@@ -18,8 +18,10 @@ module GPT2Weights
   end
 
   def weights(model)
+    weights_dir = ENV.fetch("WEIGHTS_DIR", "weights")
+
     Safetensors::Torch
-      .load_file("weights/#{model}")
+      .load_file(File.join(weights_dir, model))
       .to_h { |key, tensor| [ruby_key(key), tensor] }
   end
 end

@@ -49,8 +49,8 @@ GEM
     tokenizers (0.7.0-x86_64-darwin)
     tokenizers (0.7.0-x86_64-linux)
     tokenizers (0.7.0-x86_64-linux-musl)
-    torch-rb (0.25.0)
-      rice (>= 4.8)
+    torch-rb (0.21.0)
+      rice (>= 4.5)
     tsort (0.2.0)
 
 PLATFORMS
@@ -66,7 +66,7 @@ DEPENDENCIES
   httparty
   safetensors
   tokenizers
-  torch-rb
+  torch-rb (~> 0.21.0)
 
 CHECKSUMS
   bigdecimal (4.1.2) sha256=53d217666027eab4280346fba98e7d5b66baaae1b9c3c1c0ffe89d48188a3fbd
@@ -98,7 +98,7 @@ CHECKSUMS
   tokenizers (0.7.0-x86_64-darwin) sha256=e67366c1d35e34b6fa406b1fbb528411fe229c5f12cdf05fc7f68269dcc1b8ea
   tokenizers (0.7.0-x86_64-linux) sha256=a795e5026ccf6f6340195789c48ff8c9c26462c75feb3b2971e26aef3118d842
   tokenizers (0.7.0-x86_64-linux-musl) sha256=c2409219bb97772ae3117671d62d5c021a5db9cf7212b3cf09a15a7cc8828989
-  torch-rb (0.25.0) sha256=85aae7eac61965f599740b26930e37eec66027d072e7919ba231cfc704863e0b
+  torch-rb (0.21.0) sha256=7d55e982e4c145a3f452e7ce9875db240ddb85c90024c5d2268d21ec9cbea410
   tsort (0.2.0) sha256=9650a793f6859a43b6641671278f79cfead60ac714148aabe4e3f0060480089f
 
 BUNDLED WITH

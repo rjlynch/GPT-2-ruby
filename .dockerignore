@@ -1,0 +1,11 @@
+.git
+.gitignore
+.secrets
+.terraform
+terraform.tfstate*
+*.tfvars
+libtorch
+data/*
+!data/.keep
+weights/*
+!weights/.keep
